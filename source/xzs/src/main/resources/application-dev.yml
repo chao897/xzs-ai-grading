@@ -1,0 +1,17 @@
+logging:
+  path: ./log/
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://localhost:3306/xzs?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&allowMultiQueries=true"
+    username: root
+    password: 123456
+# 主观题 AI 辅助批改配置
+ai:
+  grading:
+    mock: false
+    api-url: https://api.deepseek.com/v1/chat/completions
+    api-key: ${DEEPSEEK_API_KEY:你的deepseekapi}
+    model: deepseek-chat
+    timeout-ms: 15000

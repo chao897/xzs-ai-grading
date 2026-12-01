@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mindskip.xzs.repository.AiGradingRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.mindskip.xzs.domain.AiGradingRecord">
+        <id column="id" jdbcType="BIGINT" property="id" />
+        <result column="exam_paper_answer_id" jdbcType="INTEGER" property="examPaperAnswerId" />
+        <result column="customer_answer_id" jdbcType="INTEGER" property="customerAnswerId" />
+        <result column="question_id" jdbcType="INTEGER" property="questionId" />
+        <result column="status" jdbcType="TINYINT" property="status" />
+        <result column="ai_score" jdbcType="INTEGER" property="aiScore" />
+        <result column="ai_comment" jdbcType="LONGVARCHAR" property="aiComment" />
+        <result column="model_name" jdbcType="VARCHAR" property="modelName" />
+        <result column="is_adopted" jdbcType="TINYINT" property="isAdopted" />
+        <result column="error_msg" jdbcType="VARCHAR" property="errorMsg" />
+        <result column="cost_time_ms" jdbcType="INTEGER" property="costTimeMs" />
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.mindskip.xzs.domain.AiGradingRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_ai_grading_record (
+            exam_paper_answer_id, customer_answer_id, question_id, status,
+            ai_score, ai_comment, model_name, is_adopted, error_msg, cost_time_ms
+        ) VALUES (
+                     #{examPaperAnswerId}, #{customerAnswerId}, #{questionId}, #{status},
+                     #{aiScore}, #{aiComment}, #{modelName}, #{isAdopted}, #{errorMsg}, #{costTimeMs}
+                 )
+    </insert>
+
+    <update id="updateByPrimaryKeySelective" parameterType="com.mindskip.xzs.domain.AiGradingRecord">
+        UPDATE t_ai_grading_record
+        <set>
+            <if test="status != null">status = #{status},</if>
+            <if test="aiScore != null">ai_score = #{aiScore},</if>
+            <if test="aiComment != null">ai_comment = #{aiComment},</if>
+            <if test="modelName != null">model_name = #{modelName},</if>
+            <if test="isAdopted != null">is_adopted = #{isAdopted},</if>
+            <if test="errorMsg != null">error_msg = #{errorMsg},</if>
+            <if test="costTimeMs != null">cost_time_ms = #{costTimeMs},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectByCustomerAnswerId" resultMap="BaseResultMap">
+        SELECT * FROM t_ai_grading_record WHERE customer_answer_id = #{customerAnswerId} LIMIT 1
+    </select>
+
+    <select id="selectByExamPaperAnswerId" resultMap="BaseResultMap">
+        SELECT * FROM t_ai_grading_record WHERE exam_paper_answer_id = #{examPaperAnswerId} ORDER BY id ASC
+    </select>
+
+    <update id="updateAdoptStatus">
+        UPDATE t_ai_grading_record SET is_adopted = #{isAdopted} WHERE customer_answer_id = #{customerAnswerId}
+    </update>
+
+</mapper>
