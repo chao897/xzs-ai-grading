@@ -43,3 +43,6 @@
 2. **配置 API Key**：在 `source/xzs/src/main/resources/application-dev.yml` 中配置 `DEEPSEEK_API_KEY`（或通过系统环境变量注入）。
 3. **启动后端**：运行 `com.mindskip.xzs.XzsApplication`。
 4. **启动前端**：分别进入 `source/vue/xzs-admin` 和 `source/vue/xzs-student`，执行 `npm install` 后运行 `npm run serve`。
+
+
+
